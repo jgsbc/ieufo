@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Local samples and private fixtures
+samples/
+fixtures/private/
+fixtures/raw/
+
+# Heavy source files and archives
+*.pdf
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.psd
+*.indd
+*.ai
+*.mov
+*.mp4
+*.wav
+
+# Generated extraction outputs
+*.raw.json
+*.structured.json
+*.extract.json
+*.manifest.json
+exports/
+tmp/
+temp/
+.cache/
+
+# Directus / local volumes
+.directus/
+volumes/
+postgres-data/
+meilisearch-data/
