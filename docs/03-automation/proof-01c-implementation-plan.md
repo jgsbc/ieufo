@@ -6,6 +6,16 @@ PROOF-01C transforme l extraction brute de PROOF-01B en sections et contenus can
 
 Il ne genere pas encore de contenu final. Il ne fait pas de scoring commercial avance. Il ne cree pas Directus, Next.js, R2 ou Meilisearch.
 
+## PATCH PROOF-01C-A
+
+Le premier rapport PROOF-01C a valide la structure generale, mais a revele trois limites :
+
+- `event_group` pouvait devenir sponsorise par effet de signal dans une plage large ;
+- les pages 42-50 de `merci pour l adresse` etaient trop floues ;
+- les scores de confiance etaient trop hauts pour une segmentation manifest-driven.
+
+Le patch PROOF-01C-A corrige ces garde-fous sans changer le perimetre.
+
 ## Question a trancher
 
 Peut-on prendre `issue.raw.json` et produire une cartographie fiable du numero :
@@ -77,17 +87,42 @@ Les limites sont issues du sommaire et doivent rester ajustables plus tard.
 | Pienu | publireportage | 33-35 |
 | Joseph Pilates Club | publireportage | 37-39 |
 | La Cambuse | publireportage | 41 |
+| Esplanade de Dardilly | place_feature | 42-44 |
+| Feel Goud | place_feature | 50 |
 | Envies de sortir | event_group | 51-65 |
 | S inspirer | trend_group | 66-68 |
 
-## Regles de sponsorise
+Les pages 45-49 restent a relire : elles ne doivent pas etre forcees dans un candidat sans preuve suffisante.
 
-Tout candidat contenant un signal `sponsored_content` ou le texte `PUBLIREPORTAGE` doit avoir :
+## Regles de sponsorise corrigees
+
+Un contenu explicitement de type `publireportage` doit avoir :
 
 - `is_sponsored: true` ;
 - `sponsor_disclosure: PUBLIREPORTAGE` ;
 - `publication_recommendation: review` ;
 - `cannot_publish_as_neutral_editorial: true`.
+
+Un groupe de rubrique (`event_group`, `trend_group`, `section_group`) ne doit jamais devenir sponsorise automatiquement a cause d un signal isole dans sa plage.
+
+Pour ces groupes, utiliser plutot :
+
+- `is_sponsored: false` ;
+- `contains_sponsored_signal: true/false` ;
+- `review_required: true` ;
+- `sponsorship_detection_scope: group_contains_possible_subitems`.
+
+## Scores de confiance corriges
+
+Le patch separe :
+
+- `manifest_confidence` ;
+- `title_detection_confidence` ;
+- `boundary_confidence` ;
+- `sponsorship_confidence` ;
+- `review_required`.
+
+Un score de frontiere ne doit pas etre quasi parfait tant que les limites debut/fin ne sont pas confirmees.
 
 ## Pages non classees
 
@@ -96,6 +131,7 @@ Les pages non classees doivent etre listees avec une raison probable :
 - visual_or_advertising ;
 - transition_page ;
 - weak_text ;
+- needs_manual_segmentation_review ;
 - outside_candidate_range ;
 - unknown.
 
@@ -106,13 +142,17 @@ Une page non classee n est pas un echec. C est un signal de prudence.
 Go vers PROOF-01D si :
 
 - 6 sections sont structurees ;
-- au moins 8 candidats sont detectes ;
+- au moins 10 candidats sont detectes ;
 - Audrey Thirial est detectee ;
 - au moins 5 publireportages sont detectes ;
 - tous les publireportages ont `is_sponsored: true` ;
-- les pages source sont attribuees ;
+- `Envie de sortir` n est pas sponsorise par defaut ;
+- `S inspirer` n est pas sponsorise par defaut ;
+- Esplanade de Dardilly est candidate ;
+- Feel Goud est candidate ;
 - les pages non classees sont listees ;
 - chaque candidat a un `boundary_confidence` ;
+- chaque candidat a `review_required` ;
 - aucun contenu final n est genere ;
 - aucun fichier lourd n est ajoute.
 
