@@ -1,5 +1,9 @@
 # Architecture Validation Plan — IEUFO
 
+## Portée après G1 — 25 novembre 2026
+
+Ce plan et ses sept preuves restent applicables à l'infrastructure éditoriale IEUFO. [D-011](../../DECISIONS.md) et [ADR-009](adr/ADR-009-rodeoh-corporate-r0.md) définissent un corporate R0 statique indépendant : il n'installe pas cette infrastructure et n'abroge pas D-010. Ses gates sont dans [RODEOH_R0](../06-operations/RODEOH_R0.md). Aucune preuve média n'est déclarée réussie par INIT-00/INIT-01 ; seuils et vertical slice ci-dessous sont conservés.
+
 ## Objectif
 
 Ce document definit les preuves obligatoires a obtenir avant de construire l infrastructure complete.
