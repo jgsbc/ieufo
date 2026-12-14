@@ -1,0 +1,127 @@
+id;horizon;priorite;statut;dependances_ids;epique;critere_acceptation;origine
+GOV-00;R0;P0;REVIEW;;Consolidation des travaux;Inventaires repris, sources et versions, écarts identifiés;PLAN_DIRECTEUR
+GOV-01;R0;P0;BACKLOG;GOV-00;Vision et périmètre produit;Rôles, objectifs, frontières et offres approuvés;PLAN_DIRECTEUR
+GOV-02;R0;P0;BACKLOG;GOV-01;Backlog directeur;Épiques et dépendances versionnées, lot actif désigné;PLAN_DIRECTEUR
+GOV-03;R0;P0;BACKLOG;GOV-01;Gouvernance agents;AGENTS, interdits et contrats de mission cohérents avec IEUFO;PLAN_DIRECTEUR
+GOV-04;R0;P0;BACKLOG;GOV-03;Pilotage versions;Branches, PR, gates et rollback documentés;PLAN_DIRECTEUR
+ARC-01;R0;P0;BACKLOG;GOV-01;Architecture globale;ADR R0 indépendant et frontières historiques préservées;PLAN_DIRECTEUR
+ARC-02;R1;P1;BACKLOG;ARC-01;Modèle de données;Identités, relations, états distincts, sources de vérité approuvées;PLAN_DIRECTEUR
+ARC-03;R1;P1;BACKLOG;ARC-02;Comparatif CMS/ERP;P1/P3, licence, adoption, TCO et ADR comparatif validés;PLAN_DIRECTEUR
+ARC-04;R1;P1;BACKLOG;ARC-02;Contrats intégrations;Identifiants, sync, erreurs, reprise, responsabilités documentés;PLAN_DIRECTEUR
+SEC-01;R1;P0;BACKLOG;ARC-02;Identité et permissions;Tests d'accès par rôle et projet, privé par défaut;PLAN_DIRECTEUR
+SEC-02;R1;P0;BACKLOG;ARC-02;Sécurité et RGPD;Cartographie finalités, données, droits, rétention, habilitations;PLAN_DIRECTEUR
+OPS-01;R1;P0;BACKLOG;ARC-03;Infrastructure;Environnements reproductibles, ressources et budget approuvés;PLAN_DIRECTEUR
+OPS-02;R1;P0;BACKLOG;OPS-01;Sauvegarde et continuité;Restauration d'un jeu de données et d'un média éprouvée;PLAN_DIRECTEUR
+OPS-03;R1;P1;BACKLOG;OPS-01;Observabilité;Journaux expurgés, erreurs, coûts et alertes utiles;PLAN_DIRECTEUR
+WEB-01;R0;P0;BACKLOG;GOV-01;Positionnement et direction artistique;Offres et maquette desktop/mobile validées;PLAN_DIRECTEUR
+WEB-02;R0;P0;BACKLOG;WEB-01;Architecture du site;Routes, parcours et liens approuvés;PLAN_DIRECTEUR
+WEB-03;R0;P0;BACKLOG;GOV-01;Contenus commerciaux;Offres, cas, identité et droits étayés;PLAN_DIRECTEUR
+WEB-04;R0;P0;BACKLOG;ARC-01,WEB-02,WEB-03;Développement vitrine;Export statique responsive indépendant du runtime métier;PLAN_DIRECTEUR
+WEB-05;R0;P0;BACKLOG;WEB-03,WEB-04;SEO technique;HTML, metadata, canonicals selon env, maillage et noindex testés;PLAN_DIRECTEUR
+WEB-06;R0;P1;BACKLOG;WEB-03,WEB-05;GEO/visibilité IA;Carte requêtes, preuves sémantiques et politique crawlers;PLAN_DIRECTEUR
+WEB-07;R0;P0;BACKLOG;WEB-02,WEB-04;Conversion;Démo sans collecte, contrat futur de lead documenté;PLAN_DIRECTEUR
+WEB-08;R0;P1;BACKLOG;WEB-07;Mesure d'acquisition;Plan attribution/événements, aucun traceur non nécessaire en recette;PLAN_DIRECTEUR
+WEB-09;R0;P0;BACKLOG;WEB-04,WEB-05,WEB-06,WEB-07,WEB-08,SEC-03;Déploiement recette;G3/G4, URL réelle, tests live et retour arrière;PLAN_DIRECTEUR
+WEB-10;R1;P2;BACKLOG;WEB-11;Maintenance et optimisation;Indicateurs SEO et conversion mesurés, correctifs bornés;PLAN_DIRECTEUR
+COM-01;R1;P1;BACKLOG;ARC-02,SEC-02;Reprise Excel;Mapping anonymisé, import rejouable, erreurs/doublons et rapprochement;PLAN_DIRECTEUR
+COM-02;R1;P1;BACKLOG;COM-01;Référentiel entreprises;Identité stable et SIREN/SIRET si applicable, rapprochement contrôlé;PLAN_DIRECTEUR
+COM-03;R1;P1;BACKLOG;COM-02,COM-15;Enrichissement territorial;Sources autorisées, provenance/date et données minimisées;PLAN_DIRECTEUR
+COM-04;R1;P1;BACKLOG;COM-03;Radar commercial;Opportunités expliquées et évaluées par équipe;PLAN_DIRECTEUR
+COM-05;R1;P1;BACKLOG;COM-04;Qualification;Motifs, besoin, historique et prochaine action validables;PLAN_DIRECTEUR
+COM-06;R1;P1;BACKLOG;ARC-03,COM-02,SEC-01;CRM collaboratif;Équipe suit un dossier sans fichier parallèle;PLAN_DIRECTEUR
+COM-07;R1;P1;BACKLOG;COM-06;Pipeline commercial;Statuts, responsables, historique et étapes vérifiables;PLAN_DIRECTEUR
+COM-08;R1;P1;BACKLOG;COM-07;Relances;Échéances et brouillons validables, aucun envoi implicite;PLAN_DIRECTEUR
+COM-09;R1;P1;BACKLOG;COM-06,SEC-02,ARC-04;Messagerie;Compte pro et scopes minimaux, rapprochement réversible, aucun envoi sans accord;PLAN_DIRECTEUR
+COM-10;R1;P1;BACKLOG;COM-06,ARC-04;Agenda;Fournisseur réel, créneaux et invitations validées sans doublon;PLAN_DIRECTEUR
+COM-11;R1;P1;BACKLOG;COM-05,COM-07;Préparation commerciale;Brief sourcé et proposition validable;PLAN_DIRECTEUR
+COM-12;R1;P1;BACKLOG;COM-07,COM-08;Fidélisation;Renouvellements motivés et suivi sans duplication;PLAN_DIRECTEUR
+COM-13;R1;P1;BACKLOG;COM-06;Mobilité;Saisie terrain rapide sur téléphone, test utilisateur;PLAN_DIRECTEUR
+COM-14;R1;P2;BACKLOG;COM-07;Performance commerciale;Conversion et temps net mesurés sur données réelles;PLAN_DIRECTEUR
+EDT-01;R2;P1;BACKLOG;ARC-03,SEC-01;Gestion des publications;Titres/éditions isolés et numéro représentable;PLAN_DIRECTEUR
+EDT-02;R2;P1;BACKLOG;EDT-01;Planification numéros;Responsables, échéances et avancement visibles;PLAN_DIRECTEUR
+EDT-03;R2;P1;BACKLOG;EDT-02;Gestion sujets;Brief, lien commande si sponsorisé, états séparés;PLAN_DIRECTEUR
+EDT-04;R2;P2;BACKLOG;EDT-03;Préparation interviews;Sources et questions validables;PLAN_DIRECTEUR
+EDT-05;R2;P2;BACKLOG;EDT-04,SEC-02;Transcription;Consentement et traitement autorisé, erreurs contrôlées;PLAN_DIRECTEUR
+EDT-06;R2;P2;BACKLOG;EDT-03,EDT-12;Rédaction assistée;Brouillons sourcés, citations non inventées;PLAN_DIRECTEUR
+EDT-07;R2;P1;BACKLOG;EDT-06,EDT-11;Validation éditoriale;Approbateur, version précise, historique;PLAN_DIRECTEUR
+EDT-08;R2;P1;BACKLOG;EDT-03,EDT-10;Gestion photographies;Sélection, originaux/dérivés et liens projet;PLAN_DIRECTEUR
+EDT-09;R2;P0;BACKLOG;SEC-02,EDT-08;Droits et crédits;"Droit par usage, date, auteur ; publication interdite par défaut";PLAN_DIRECTEUR
+EDT-10;R2;P1;BACKLOG;ARC-04,SEC-01;Intégration Drive;Index incrémental ID/version, aucun déplacement non autorisé;PLAN_DIRECTEUR
+EDT-11;R2;P1;BACKLOG;EDT-03;Gestion versions;Versions source, texte structuré, publié distinguées;PLAN_DIRECTEUR
+EDT-12;R2;P2;BACKLOG;EDT-01;Ligne éditoriale;Guides de ton par titre et format approuvés;PLAN_DIRECTEUR
+FAB-01;R2;P1;BACKLOG;EDT-01;Catalogue formats;Formats/dimensions/contraintes gabarits vérifiés;PLAN_DIRECTEUR
+FAB-02;R2;P1;BACKLOG;FAB-01,COM-07;Réservation emplacements;Commande multi-prestation reliée à emplacement sans double saisie;PLAN_DIRECTEUR
+FAB-03;R2;P1;BACKLOG;FAB-01,EDT-02;Chemin de fer;Pages, blocs, affectations et collisions visibles;PLAN_DIRECTEUR
+FAB-04;R2;P1;BACKLOG;FAB-01;Inventaire gabarits Adobe;Versions, INDD/IDML, liens et droit confirmés;PLAN_DIRECTEUR
+FAB-05;R2;P1;BACKLOG;EDT-07,EDT-09,FAB-04;Préparation contenus;Package texte/image/crédit prêt à composer sur Mac;PLAN_DIRECTEUR
+FAB-06;R2;P1;BACKLOG;FAB-05;Intégration InDesign;P2 demi-page/double-page sur copies, gain net vérifié;PLAN_DIRECTEUR
+FAB-07;R2;P0;BACKLOG;FAB-06;Contrôles fabrication;Débordement, liens, résolution, CMJN/ICC et fonds perdus vérifiés;PLAN_DIRECTEUR
+FAB-08;R2;P1;BACKLOG;FAB-05,EDT-11;Gestion corrections;Historique versionné et responsabilités;PLAN_DIRECTEUR
+FAB-09;R2;P0;BACKLOG;FAB-08,FAB-02;BAT annonceur;Approbation exacte de version, aucun envoi implicite;PLAN_DIRECTEUR
+FAB-10;R2;P0;BACKLOG;FAB-07,FAB-08;BAT imprimeur;Approbation et spécifications imprimeur exactes;PLAN_DIRECTEUR
+FAB-11;R2;P1;BACKLOG;FAB-10,EDT-09;Exports finaux;Print/web/couv liés à version approuvée;PLAN_DIRECTEUR
+PAT-01;R3;P2;BACKLOG;GOV-00;Inventaire archives;Corpus et tailles, accès, doublons possibles, lacunes;PLAN_DIRECTEUR
+PAT-02;R2;P1;BACKLOG;EDT-03,EDT-10;Extraction Word;P1 : trois formats, champs vérifiés et comparaison BAT;PLAN_DIRECTEUR
+PAT-03;R3;P2;BACKLOG;PAT-01;Extraction PDF;P4 : trois PDF, métriques et seuils IEUFO, temps validation;PLAN_DIRECTEUR
+PAT-04;R3;P2;BACKLOG;PAT-03;Classification;Articles/publicités/rubriques, erreurs échantillonnées;PLAN_DIRECTEUR
+PAT-05;R3;P2;BACKLOG;PAT-04,COM-02;Rapprochement entités;Liens sourcés, pas de promotion automatique en prospect;PLAN_DIRECTEUR
+PAT-06;R3;P2;BACKLOG;PAT-05;Déduplication;Empreintes et décisions conservées, droits non fusionnés aveuglément;PLAN_DIRECTEUR
+PAT-07;R3;P2;BACKLOG;EDT-08,EDT-09,PAT-01;Photothèque;Recherche, crédit, usage autorisé et dérivés;PLAN_DIRECTEUR
+PAT-08;R3;P2;BACKLOG;PAT-04,PAT-07;Recherche éditoriale;Requêtes tests, précision et temps, ADR moteur si nécessaire;PLAN_DIRECTEUR
+MED-01;R3;P2;BACKLOG;ARC-03,PAT-03;Site média;Preuves IEUFO D010, architecture distincte du corporate;PLAN_DIRECTEUR
+MED-02;R3;P2;BACKLOG;MED-01,EDT-07,EDT-09;Pages articles et numéros;HTML public filtré, sources, aucun brouillon;PLAN_DIRECTEUR
+MED-03;R3;P2;BACKLOG;MED-02,PAT-05;Pages territoriales;Pages utiles, contenu original et maillage;PLAN_DIRECTEUR
+MED-04;R3;P2;BACKLOG;MED-01;Calaméo;Lien/consultation vérifiés et droits, continuité;PLAN_DIRECTEUR
+MED-05;R3;P3;BACKLOG;MED-02;Migration WP éventuelle;G-WP, sauvegarde, redirections et rollback, aucun changement avant double accord;PLAN_DIRECTEUR
+MED-06;R3;P2;BACKLOG;MED-02,FAB-11;Reporting annonceurs;Preuve de parution et audience distinctes, sources datées;PLAN_DIRECTEUR
+MKT-01;R0;P1;BACKLOG;WEB-03;Stratégie multicanale;Rôle des comptes et cibles, ligne éditoriale approuvée;PLAN_DIRECTEUR
+MKT-02;R0;P1;BACKLOG;MKT-01;Calendrier éditorial;Plan quatre semaines avec objectifs et responsables;PLAN_DIRECTEUR
+MKT-03;R0;P1;BACKLOG;MKT-02,WEB-03;Social packs;Copies/visuels/CTA validables, aucune publication;PLAN_DIRECTEUR
+MKT-04;R3;P2;BACKLOG;MKT-03,EDT-09;Gabarits graphiques sociaux;Formats et droits vérifiés, dérivés cohérents;PLAN_DIRECTEUR
+MKT-05;R3;P2;BACKLOG;MKT-02,WEB-11;Community management;Workflow de validation, modération et suivi, Meta existant;PLAN_DIRECTEUR
+MKT-06;R3;P2;BACKLOG;WEB-11,COM-07;Attribution commerciale;Lead source fiable, pas de tracking non autorisé;PLAN_DIRECTEUR
+MKT-07;R3;P3;BACKLOG;SEC-02,MKT-01;Newsletter;Consentement/abonnement et désinscription contrôlés;PLAN_DIRECTEUR
+MKT-08;R3;P2;BACKLOG;MKT-05;Campagnes partenaires;Autorisations, CTA, mesure et responsabilité;PLAN_DIRECTEUR
+MKT-09;R3;P2;BACKLOG;WEB-10,MED-02;SEO/GEO continu;Panel stable de requêtes, mesures, sans garantie de ranking;PLAN_DIRECTEUR
+MKT-10;R3;P2;BACKLOG;MKT-06,MKT-05;Reporting multicanal;Indicateurs de visibilité, leads, marge sans double comptage;PLAN_DIRECTEUR
+ACH-01;R4;P2;BACKLOG;ARC-03,COM-02;Fournisseurs;Identité, offres, historique et droits accès;PLAN_DIRECTEUR
+ACH-02;R4;P2;BACKLOG;ACH-01,FAB-01;Consultation impression;Spécifications et devis comparables, validation humaine;PLAN_DIRECTEUR
+ACH-03;R4;P2;BACKLOG;ACH-02;Commandes/engagements;Approbations, quantités, délais et coûts;PLAN_DIRECTEUR
+ACH-04;R4;P2;BACKLOG;ACH-03;Performance fournisseurs;Écarts qualité/coûts/délais mesurés;PLAN_DIRECTEUR
+DST-01;R4;P2;BACKLOG;COM-02,DST-05;Points de dépôt;Réseau autorisé, référence et propriétaire confirmés;PLAN_DIRECTEUR
+DST-02;R4;P2;BACKLOG;DST-01;Cartographie;Couverture et précision vérifiées;PLAN_DIRECTEUR
+DST-03;R4;P2;BACKLOG;DST-01,FAB-11;Quantités distribuées;Quantités/lot/point avec preuve distincte;PLAN_DIRECTEUR
+DST-04;R4;P2;BACKLOG;DST-02,DST-03;Optimisation diffusion;Comparaison coût/couverture, aucune action non autorisée;PLAN_DIRECTEUR
+FIN-01;R1;P1;BACKLOG;ARC-03,COM-07;Gestion administrative;Devis/commandes, une seule source de vérité;PLAN_DIRECTEUR
+FIN-02;R4;P0;BACKLOG;FIN-01,FIN-06;Facturation;Intégration et conformité vérifiées par habilité, aucune facture réelle en test;PLAN_DIRECTEUR
+FIN-03;R4;P2;BACKLOG;FIN-01,ACH-03;Coûts par projet;Coûts complets rattachés, méthode validée;PLAN_DIRECTEUR
+FIN-04;R4;P2;BACKLOG;FIN-03,DST-03;Marges par numéro;Marge réconciliée avec comptabilité, temps non double compté;PLAN_DIRECTEUR
+FIN-05;R4;P2;BACKLOG;FIN-04,COM-14;Tableaux de bord;Indicateurs datés et décision utile;PLAN_DIRECTEUR
+EXT-01;R5;P3;BACKLOG;FAB-11,FIN-01;Éditions sur mesure;Projet client isolé, chaîne existante réutilisée;PLAN_DIRECTEUR
+EXT-02;R5;P3;BACKLOG;MKT-05,EXT-01;Communication digitale;Campagnes client et reporting séparés, offre validée;PLAN_DIRECTEUR
+EXT-03;R5;P3;BACKLOG;WEB-11,EXT-01;Création de sites;Méthode reproductible, contrat et droits validés;PLAN_DIRECTEUR
+EXT-04;R5;P3;BACKLOG;FIN-01,COM-06;Événementiel;Projet, partenaires, budget et autorisations;PLAN_DIRECTEUR
+EXT-05;R5;P3;BACKLOG;DST-04,DST-05;Distribution tierce;Droits contractuels et économie prouvés;PLAN_DIRECTEUR
+EXT-06;R5;P3;BACKLOG;PAT-08,MED-03;Guides territoriaux;Corpus frais, droits et modèle économique;PLAN_DIRECTEUR
+EXT-07;R5;P3;BACKLOG;COM-14,MKT-10;Conseil marketing;Offre et résultat mesurable validés;PLAN_DIRECTEUR
+EXT-08;R5;P3;BACKLOG;AUT-11,OPS-04;Automatisation entreprise;Capacité transférable prouvée, mandat et coûts;PLAN_DIRECTEUR
+AUT-01;R0;P1;BACKLOG;GOV-00;Inventaire capacités;Acquis JGOS/LSDLA/Bridge référencés, statut réel;PLAN_DIRECTEUR
+AUT-02;R0;P1;BACKLOG;GOV-03,AUT-01;Paramétrage assistants;Instructions/skills existants, scopes et limites vérifiés, sans changement de paramètres ni automatisation dans INIT-01;PLAN_DIRECTEUR
+AUT-03;R1;P2;BACKLOG;AUT-01,SEC-02;Context engineering;P5 : contexte autorisé, provenance et comparaison baseline;PLAN_DIRECTEUR
+AUT-04;R0;P1;BACKLOG;GOV-03;Contrats mission;Entrées, autorité, preuves, arrêt et transfert portable;PLAN_DIRECTEUR
+AUT-05;R1;P2;BACKLOG;AUT-04;Cross-AI Bridge;Preuve historique réutilisée, essai borné si autorisé;PLAN_DIRECTEUR
+AUT-06;R1;P2;BACKLOG;AUT-03,AUT-04;Intégration JGOS;Contexte/autorité évalués, cloisonnement, repli manuel;PLAN_DIRECTEUR
+AUT-07;R1;P2;BACKLOG;AUT-04,ARC-04;Registre workflows;Déclencheurs, idempotence, erreurs, propriétaire et contrôle;PLAN_DIRECTEUR
+AUT-08;R1;P0;BACKLOG;SEC-01,AUT-07;Autorisations;Interdits et approbations testés, arrêt sûr;PLAN_DIRECTEUR
+AUT-09;R1;P2;BACKLOG;AUT-03;Évaluation modèles;Coût/qualité/confidentialité sur tâches réelles;PLAN_DIRECTEUR
+AUT-10;R3;P2;BACKLOG;AUT-07,AUT-08,AUT-09;Automatisations récurrentes;Réexécution, journaux, récupération et validation prouvées;PLAN_DIRECTEUR
+AUT-11;R3;P2;BACKLOG;AUT-09,AUT-10;Capitalisation;Enseignements prouvés, transfert sans données privées;PLAN_DIRECTEUR
+AUT-12;R3;P2;BACKLOG;AUT-08,WEB-11;Maintenance gouvernée;Missions bornées, revue et rollback;PLAN_DIRECTEUR
+GOV-05;R1;P1;BACKLOG;GOV-01;Mandat, propriété et budget;Propriété entreprise, responsabilités, coûts/limites autorisés;AJOUT_PROPOSE
+SEC-03;R0;P0;BACKLOG;GOV-03;Sécurité de livraison;Scan dépendances et artefact, checks, aucun secret, revue PR;AJOUT_PROPOSE
+SEC-04;R1;P0;BACKLOG;SEC-02,OPS-02;Cycle de vie et incidents;Conservation, export, suppression autorisée, réponse incident testée;AJOUT_PROPOSE
+OPS-04;R1;P1;BACKLOG;OPS-01,SEC-01;Adoption, support et passation;Recette non technique, documentation courte, propriétaire et maintenance;AJOUT_PROPOSE
+WEB-11;R0+;P1;BACKLOG;WEB-09,SEC-02;Lancement commercial séparé;G5, hébergement autorisé, endpoint test et notice, domaines/SEO vérifiés;AJOUT_PROPOSE
+COM-15;R1;P0;BACKLOG;SEC-02,COM-02;Prospection responsable;Provenance, finalités, opposition, minimisation et purge contrôlées;AJOUT_PROPOSE
+DST-05;R4;P0;BACKLOG;GOV-05;Droits réseau et partenaires;Contrats/propriété/permission de réutiliser les points établis;AJOUT_PROPOSE
+FIN-06;R1;P0;BACKLOG;GOV-05;État comptable et conformité;Processus actuel et réception/émission facture électronique contrôlés par habilité;AJOUT_PROPOSE

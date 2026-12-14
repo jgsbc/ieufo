@@ -1,4 +1,4 @@
-# DECISIONS.md — Journal des decisions IEUFO
+# DECISIONS.md — Journal des décisions RODEOH / IEUFO
 
 Ce fichier centralise les decisions validees, les decisions en attente et les arbitrages qui devront etre documentes dans des ADR.
 
@@ -74,6 +74,18 @@ Aucun contenu public ne doit etre publie sans validation humaine.
 
 Le projet doit d abord prouver le pipeline avec 3 numeros tests avant de construire l infrastructure complete.
 
+### D-011 — Dépôt directeur RODEOH et corporate R0 indépendant
+
+**Acceptée par JG au gate G1 le 25 novembre 2026**, dans le périmètre documentaire INIT-01. Preuve : message utilisateur « je valide, continue » après remise du rapport INIT-00 ; [registre G1 et provenance](docs/06-operations/RODEOH_R0.md). Réception locale G1b acceptée ensuite par le message « continue » ; aucune livraison Git ni approbation métier déduite. WEB-DESIGN-01 est le lot PLAN / UX courant ; G2 reste en attente.
+
+Le dépôt privé `jgsbc/ieufo` conserve son nom technique et son historique et devient le dépôt directeur RODEOH. [ADR-009](docs/01-architecture/adr/ADR-009-rodeoh-corporate-r0.md) autorise la préparation d'un corporate Next.js/TypeScript à export statique, indépendant de la stack média. Aucun code dans INIT-01 ; G1b puis G2 restent obligatoires avant WEB-BUILD, G3/G4 avant publication, G5 avant production commerciale.
+
+D-001 à D-010 et ADR-001 ne sont ni annulés ni déclarés satisfaits. La preuve des trois PDF demeure préalable à l'infrastructure éditoriale complète. Le corporate ne déclenche pas cette infrastructure : pas de CMS/DB/ERP/worker/JGOS, de collecte réelle, de tracker ou d'accès public aux données privées.
+
+Le backlog canonique est `docs/06-operations/BACKLOG_DIRECTEUR.csv` : 126 IDs conservés, SEC-03 ajouté comme preuve requise pour WEB-09, AUT-02 clarifié et GOV-00 repris en REVIEW. Les phases IEUFO restent distinctes. La réduction optionnelle de la dépendance R0-13 n'est pas appliquée sans choix explicite.
+
+Aucun renommage/transfert/publicisation du dépôt, achat, réglage GitHub, commit, push, PR, merge ou déploiement n'est autorisé implicitement. Le repli local s'applique tant que la voie Pages n'est pas qualifiée. Aucun accord RODEOH sur offre, droit ou publication n'est attribué par cette décision.
+
 ## Decisions en attente
 
 ### P-001 — Nom de domaine cible
@@ -104,6 +116,14 @@ A definir : VPS, PaaS, local + staging, ou autre.
 
 A definir plus tard selon exigences de souverainete et RGPD.
 
+### P-008 — Arbitrages RODEOH différés, sans changement de stack
+
+Payload vs Directus (D-004), recherche PG vs Meilisearch (D-006), stockage dérivé/Drive vs périmètre R2 (D-002), mesure de production vs GA4 (D-007) : chaque évolution exige preuve et ADR explicitant sa portée. CRM/ERP intégré, Dolibarr ou transition Excel : décision après P3 et coût/usage/droits vérifiés. Aucun choix forcé par R0.
+
+### P-009 — Voie de recette et autorité de publication
+
+Plan Pages exact, conditions d'usage, URL/basePath, visibilité, budget éventuel, identité légale et responsables habilités restent à confirmer. Source privée ne signifie pas site privé. Une voie de diffusion distincte nécessite son accord spécifique ; WordPress reste soumis à G-WP. Voir le [registre R0](docs/06-operations/RODEOH_R0.md).
+
 ## ADR a creer ou completer
 
 - ADR-001 — Stack cible.
@@ -114,6 +134,7 @@ A definir plus tard selon exigences de souverainete et RGPD.
 - ADR-006 — Social sans API en v1.
 - ADR-007 — GA4 vs Matomo.
 - ADR-008 — Migration WordPress.
+- [ADR-009 — Périmètre RODEOH et corporate R0 indépendant](docs/01-architecture/adr/ADR-009-rodeoh-corporate-r0.md) — accepté G1, patch reçu localement à G1b ; G2 en attente.
 
 ## Regle de decision
 
