@@ -116,8 +116,8 @@ export const pages = {
   work: { path: '/realisations/', title: 'Réalisations éditoriales et magazines de territoire', description: 'Les publications de RODEOH Éditions et les coulisses du numéro 39 dans l’Ouest : choix du portrait, couverture, entretien et double page.' },
   about: { path: '/la-maison/', title: 'La maison d’édition RODEOH et le média Il était une fois', description: 'RODEOH Éditions réunit direction éditoriale, rédaction, photographie et mise en page au service des magazines de territoire et des projets sur mesure.' },
   contact: { path: '/contact/', title: 'Parlons de votre projet', description: 'Préparez votre projet avec RODEOH Éditions : magazine sur mesure, parution publicitaire ou contenus pour les réseaux sociaux.' },
-  legal: { path: '/mentions-legales/', title: 'Mentions légales', description: 'Informations d’édition et crédits de la version locale de RODEOH Éditions.' },
-  privacy: { path: '/confidentialite/', title: 'Confidentialité', description: 'Fonctionnement du simulateur de contact et données utilisées dans la version locale de RODEOH Éditions.' },
+  legal: { path: '/mentions-legales/', title: 'Mentions légales', description: 'Informations d’édition, d’hébergement et crédits de la démonstration RODEOH Éditions.' },
+  privacy: { path: '/confidentialite/', title: 'Confidentialité', description: 'Fonctionnement du simulateur de contact de la démonstration statique RODEOH Éditions.' },
   missing: { path: '/404.html', title: 'Page introuvable', description: 'Retrouvez les magazines, les offres et les autres pages du site de RODEOH Éditions.' },
 } as const;
 

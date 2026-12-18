@@ -105,7 +105,7 @@ export default function ContactDemo({ introduction }: { introduction: ReactNode 
       </div>
       <section className="frame contact-section contact-simulation" aria-labelledby="titre-simulation">
       <div className="contact-context">
-        <p className="kicker">Recette locale</p>
+        <p className="kicker">Démo publique</p>
         <h2 id="titre-simulation">Simuler une demande.</h2>
         <div className="contact-brief" aria-live="polite" aria-atomic="true">
           <h3>{services[topic].label}</h3>
