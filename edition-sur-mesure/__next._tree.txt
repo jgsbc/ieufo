@@ -1,0 +1,5 @@
+:HL["/ieufo/_next/static/chunks/3wk1tjm_vb8jj.css","style"]
+:HL["/ieufo/magazine/revue-mustaang-480.webp","image",{"imageSrcSet":"/ieufo/magazine/revue-mustaang-480.webp 480w, /ieufo/magazine/revue-mustaang-960.webp 960w","imageSizes":"(max-width: 760px) 80vw, 44vw","fetchPriority":"high"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"edition-sur-mesure","h":64,"c":"$Q2"}]]
+0:{"b":"cIKGiMeqKA26vZIM-2Q3g","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

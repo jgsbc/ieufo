@@ -1,0 +1,4 @@
+:HL["/ieufo/_next/static/chunks/3wk1tjm_vb8jj.css","style"]
+:HL["/ieufo/magazine/fresque-540.webp","image",{"imageSrcSet":"/ieufo/magazine/fresque-540.webp 540w, /ieufo/magazine/fresque-760.webp 760w, /ieufo/magazine/fresque-900.webp 900w, /ieufo/magazine/fresque-1440.webp 1440w","imageSizes":"(max-width: 700px) 100vw, 70vw","fetchPriority":"high"}]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"cIKGiMeqKA26vZIM-2Q3g","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
